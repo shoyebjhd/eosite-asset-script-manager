@@ -1,50 +1,33 @@
-=== RocketTrim - Script & Asset Unloader ===
+=== RocketTrim ===
 Contributors: abdullahalshoyeb
-Tags: performance, core web vitals, asset cleanup, dequeue, speed
-Requires at least: 6.0
-Tested up to: 6.7
+Tags: performance, assets, dequeue, core web vitals, fonts
+Requires at least: 6.2
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Zero-bloat per-URL & per-post-type CSS/JS script unloader, WooCommerce cart fragments killer, bloat trimmer & WOFF2 font preloader.
+Visual WordPress script & stylesheet manager: live asset KB profiler, 1-click per-URL dequeue rules, core bloat killers & font preloads.
 
 == Description ==
 
-**RocketTrim** cuts render-blocking JavaScript and CSS bloat per URL prefix or post type without adding extra frontend scripts, heavy caches, or database overhead.
+**RocketTrim** helps site owners and performance engineers strip unused plugin JavaScript/CSS across specific routes, eliminate WordPress core head bloat, and add WOFF2 font preloads + script defer without heavy dashboards.
 
 = Key Features =
 
-* **Admin Bar Frontend Asset Scanner:** Open any public page while logged in as administrator and click **RocketTrim: Scan Assets** to capture exact enqueued `wp_scripts` and `wp_styles` handles.
-* **Surgical Handle Dequeue Rules:** Unload specific plugin CSS/JS handles (`contact-form-7`, `wc-cart-fragments`, page-builder widgets) everywhere on the frontend, only on a URL prefix, everywhere *except* a URL prefix, or by post type.
-* **One-Click Core Bloat Trimmers:** Remove WordPress emojis, disable frontend `wp-embed`, unload guest Dashicons CSS, strip jQuery Migrate, dequeue WooCommerce Cart Fragments outside Cart/Checkout, and throttle Heartbeat intervals.
-* **WOFF2 Critical Font Preloads:** Add self-hosted `.woff2` font `<link rel="preload" as="font" crossorigin>` tags directly in `<head>` for faster First Contentful Paint.
+* **Frontend Asset Waterfall & Byte Profiler:** Click **RocketTrim: Scan Assets** in the Admin Bar to record every loaded CSS & JS handle with local file KB weight and plugin attribution.
+* **1-Click Per-Route Dequeue Rules:** Unload Contact Form 7, WooCommerce, or theme scripts everywhere, only by post type, or except matching URLs (`/contact/`, `/shop/`).
+* **Core Bloat Toggles:** Remove emojis (-18 KB), embeds (-6 KB), guest Dashicons (-32 KB), jQuery Migrate (-14 KB), WooCommerce Cart Fragments off cart/checkout, shortlinks, and self-pingbacks.
+* **Preload, Preconnect & Script Defer Studio:** Manage WOFF2 preloads, origin preconnect hints, and non-blocking script defers cleanly.
 
 == Installation ==
 
-1. Upload `rockettrim` to `/wp-content/plugins/` or install `rockettrim.zip` from **Plugins -> Add New**.
-2. Activate the plugin and open **Settings -> RocketTrim**.
-3. Use the Admin Bar **RocketTrim: Scan Assets** button on any public URL to inspect loaded handles and create dequeue rules.
-
-== Frequently Asked Questions ==
-
-= Does RocketTrim add any JavaScript or CSS to the public frontend? =
-No. It executes strictly inside `wp_enqueue_scripts` / `wp_head` / `wp_admin` with zero extra HTTP asset requests.
-
-= Will unloading scripts break wp-admin or the block editor? =
-Never. All dequeue rules explicitly bail early when `is_admin()` is true.
-
-= How do I unload Contact Form 7 everywhere except my /contact/ page? =
-Inspect handles on `/contact/`, then add a rule with Handle `contact-form-7`, Scope `Unload EXCEPT URL Prefix`, and Pattern `/contact/`.
-
-= Does RocketTrim improve Core Web Vitals (INP & LCP)? =
-Yes. Removing unused JS reduces main-thread Total Blocking Time (TBT) and INP, while preloading critical WOFF2 fonts accelerates FCP/LCP.
+1. Upload `rockettrim.zip` via **Plugins -> Add New -> Upload Plugin** and activate.
+2. Open **Settings -> RocketTrim** to scan assets and configure bloat killers.
 
 == Changelog ==
 
-= 1.0.1 =
-* Standalone WordPress.org branding alignment (`RocketTrim`), clean text domain, and UTF-8 Plugin Check readiness.
-
-= 1.0.0 =
-* Initial release with admin handle scanner, URL/post-type dequeue rules, global bloat toggles, and WOFF2 preload hints.
+= 2.0.0 =
+* Redesigned Asset Studio with Lean Score SVG ring, JS/CSS byte-weight chart, local file KB profiler, 1-click handle unload, preconnect origins, and script defer rules.
+* Fixed text-domain alignment and header compliance for WordPress 7.1.
