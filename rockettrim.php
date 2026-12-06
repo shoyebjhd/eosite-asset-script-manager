@@ -1,17 +1,17 @@
 <?php
 /**
- * Plugin Name:       EOSITE RocketTrim - Script & Asset Manager
+ * Plugin Name:       RocketTrim - Script & Asset Unloader
  * Plugin URI:        https://eosite.com/open-source/
  * Description:       Perfmatters & WP Rocket asset bloat alternative: frontend Script/Style Handle Inspector for admins, surgical dequeue rules per URL or post type, one-click bloat killers (emojis, oEmbed, dashicons, jQuery Migrate, WooCommerce cart fragments, Heartbeat throttle), and WOFF2 font preload manager.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.0
  * Tested up to:      6.7
  * Requires PHP:      7.4
- * Author:            Abdullah Al Shoyeb (EOSITE)
+ * Author:            Abdullah Al Shoyeb
  * Author URI:        https://eosite.com/about/
  * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       eosite-asset-script-manager
+ * Text Domain:       rockettrim
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -63,7 +63,7 @@ add_filter(
 			sprintf(
 				'<a href="%s">%s</a>',
 				esc_url( admin_url( 'options-general.php?page=eosite-rockettrim' ) ),
-				esc_html__( 'Asset Manager', 'eosite-asset-script-manager' )
+				esc_html__( 'Asset Manager', 'rockettrim' )
 			)
 		);
 		return $links;
@@ -250,7 +250,7 @@ add_action(
 		$bar->add_node(
 			array(
 				'id'    => 'eosite-rt-inspect',
-				'title' => __( 'RocketTrim: Scan Assets', 'eosite-asset-script-manager' ),
+				'title' => __( 'RocketTrim: Scan Assets', 'rockettrim' ),
 				'href'  => add_query_arg( 'eosite_rt_scan', '1', $current_url ),
 			)
 		);
@@ -262,8 +262,8 @@ add_action(
 	'admin_menu',
 	static function () {
 		add_options_page(
-			__( 'EOSITE RocketTrim Asset Manager', 'eosite-asset-script-manager' ),
-			__( 'EOSITE RocketTrim', 'eosite-asset-script-manager' ),
+			__( 'RocketTrim Asset Manager', 'rockettrim' ),
+			__( 'RocketTrim', 'rockettrim' ),
 			'manage_options',
 			'eosite-rockettrim',
 			'eosite_rt_render_admin_page'
@@ -272,7 +272,7 @@ add_action(
 );
 
 /**
- * Render Settings -> EOSITE RocketTrim screen.
+ * Render Settings -> RocketTrim screen.
  */
 function eosite_rt_render_admin_page() {
 	if ( ! current_user_can( 'manage_options' ) ) {
@@ -290,7 +290,7 @@ function eosite_rt_render_admin_page() {
 			'preload_fonts'        => isset( $_POST['preload_fonts'] ) ? sanitize_textarea_field( wp_unslash( $_POST['preload_fonts'] ) ) : '',
 		);
 		update_option( EOSITE_RT_OPT_CFG, $next, false );
-		echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'RocketTrim global asset settings saved.', 'eosite-asset-script-manager' ) . '</p></div>';
+		echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'RocketTrim global asset settings saved.', 'rockettrim' ) . '</p></div>';
 	}
 
 	if ( isset( $_POST['eosite_rt_add_rule'] ) && check_admin_referer( 'eosite_rt_rule_nonce' ) ) {
@@ -308,7 +308,7 @@ function eosite_rt_render_admin_page() {
 				'pattern' => $pattern,
 			);
 			update_option( EOSITE_RT_OPT_RULES, $rules, false );
-			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Unload rule added.', 'eosite-asset-script-manager' ) . '</p></div>';
+			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Unload rule added.', 'rockettrim' ) . '</p></div>';
 		}
 	}
 
@@ -330,43 +330,43 @@ function eosite_rt_render_admin_page() {
 	$inspected = get_option( EOSITE_RT_OPT_INSPECT, array() );
 	?>
 	<div class="wrap">
-		<h1><?php esc_html_e( 'EOSITE RocketTrim — Zero-Bloat Script & Asset Manager', 'eosite-asset-script-manager' ); ?></h1>
+		<h1><?php esc_html_e( 'RocketTrim - Zero-Bloat Script & Asset Manager', 'rockettrim' ); ?></h1>
 		<p>
-			<?php esc_html_e( 'Eliminate render-blocking CSS/JS handles per URL/post type and cut Core Web Vitals bloat without heavy cache suites.', 'eosite-asset-script-manager' ); ?>
-			<a href="https://eosite.com/tools/dom-bloat-inspector/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'DOM Bloat Inspector ->', 'eosite-asset-script-manager' ); ?></a> &middot;
-			<a href="https://eosite.com/elementor-speed-optimization/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Elementor Speed Sprint', 'eosite-asset-script-manager' ); ?></a>
+			<?php esc_html_e( 'Eliminate render-blocking CSS/JS handles per URL/post type and cut Core Web Vitals bloat without heavy cache suites.', 'rockettrim' ); ?>
+			<a href="https://eosite.com/tools/dom-bloat-inspector/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'DOM Bloat Inspector ->', 'rockettrim' ); ?></a> &middot;
+			<a href="https://eosite.com/elementor-speed-optimization/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Elementor Speed Sprint', 'rockettrim' ); ?></a>
 		</p>
 
 		<div class="card" style="max-width:960px;padding:16px 20px;margin-bottom:20px;">
-			<h2><?php esc_html_e( 'Global Bloat Killers & WOFF2 Font Preloads', 'eosite-asset-script-manager' ); ?></h2>
+			<h2><?php esc_html_e( 'Global Bloat Killers & WOFF2 Font Preloads', 'rockettrim' ); ?></h2>
 			<form method="post" action="">
 				<?php wp_nonce_field( 'eosite_rt_save_nonce' ); ?>
 				<table class="form-table" role="presentation">
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Core Asset Trimming', 'eosite-asset-script-manager' ); ?></th>
+						<th scope="row"><?php esc_html_e( 'Core Asset Trimming', 'rockettrim' ); ?></th>
 						<td>
-							<label><input type="checkbox" name="disable_emojis" value="1" <?php checked( 1, (int) $cfg['disable_emojis'] ); ?>> <?php esc_html_e( 'Remove WordPress Emoji JS & CSS', 'eosite-asset-script-manager' ); ?></label><br>
-							<label><input type="checkbox" name="disable_embeds" value="1" <?php checked( 1, (int) $cfg['disable_embeds'] ); ?>> <?php esc_html_e( 'Disable Frontend wp-embed Script', 'eosite-asset-script-manager' ); ?></label><br>
-							<label><input type="checkbox" name="disable_dashicons" value="1" <?php checked( 1, (int) $cfg['disable_dashicons'] ); ?>> <?php esc_html_e( 'Unload Dashicons CSS for Logged-Out Visitors', 'eosite-asset-script-manager' ); ?></label><br>
-							<label><input type="checkbox" name="disable_jquery_mig" value="1" <?php checked( 1, (int) $cfg['disable_jquery_mig'] ); ?>> <?php esc_html_e( 'Remove jQuery Migrate on Frontend', 'eosite-asset-script-manager' ); ?></label><br>
-							<label><input type="checkbox" name="disable_wc_fragments" value="1" <?php checked( 1, (int) $cfg['disable_wc_fragments'] ); ?>> <?php esc_html_e( 'Unload WooCommerce Cart Fragments Outside Cart & Checkout', 'eosite-asset-script-manager' ); ?></label>
+							<label><input type="checkbox" name="disable_emojis" value="1" <?php checked( 1, (int) $cfg['disable_emojis'] ); ?>> <?php esc_html_e( 'Remove WordPress Emoji JS & CSS', 'rockettrim' ); ?></label><br>
+							<label><input type="checkbox" name="disable_embeds" value="1" <?php checked( 1, (int) $cfg['disable_embeds'] ); ?>> <?php esc_html_e( 'Disable Frontend wp-embed Script', 'rockettrim' ); ?></label><br>
+							<label><input type="checkbox" name="disable_dashicons" value="1" <?php checked( 1, (int) $cfg['disable_dashicons'] ); ?>> <?php esc_html_e( 'Unload Dashicons CSS for Logged-Out Visitors', 'rockettrim' ); ?></label><br>
+							<label><input type="checkbox" name="disable_jquery_mig" value="1" <?php checked( 1, (int) $cfg['disable_jquery_mig'] ); ?>> <?php esc_html_e( 'Remove jQuery Migrate on Frontend', 'rockettrim' ); ?></label><br>
+							<label><input type="checkbox" name="disable_wc_fragments" value="1" <?php checked( 1, (int) $cfg['disable_wc_fragments'] ); ?>> <?php esc_html_e( 'Unload WooCommerce Cart Fragments Outside Cart & Checkout', 'rockettrim' ); ?></label>
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><label for="heartbeat_interval"><?php esc_html_e( 'Heartbeat Interval (Seconds)', 'eosite-asset-script-manager' ); ?></label></th>
+						<th scope="row"><label for="heartbeat_interval"><?php esc_html_e( 'Heartbeat Interval (Seconds)', 'rockettrim' ); ?></label></th>
 						<td><input type="number" id="heartbeat_interval" name="heartbeat_interval" min="15" max="300" value="<?php echo esc_attr( (string) $cfg['heartbeat_interval'] ); ?>" class="small-text"> s</td>
 					</tr>
 					<tr>
-						<th scope="row"><label for="preload_fonts"><?php esc_html_e( 'WOFF2 Font Preload URLs (1 per line)', 'eosite-asset-script-manager' ); ?></label></th>
+						<th scope="row"><label for="preload_fonts"><?php esc_html_e( 'WOFF2 Font Preload URLs (1 per line)', 'rockettrim' ); ?></label></th>
 						<td><textarea id="preload_fonts" name="preload_fonts" rows="3" class="large-text code" placeholder="https://yoursite.com/wp-content/themes/your-theme/assets/fonts/font.woff2"><?php echo esc_textarea( (string) $cfg['preload_fonts'] ); ?></textarea></td>
 					</tr>
 				</table>
-				<?php submit_button( __( 'Save Asset Settings', 'eosite-asset-script-manager' ), 'primary', 'eosite_rt_save' ); ?>
+				<?php submit_button( __( 'Save Asset Settings', 'rockettrim' ), 'primary', 'eosite_rt_save' ); ?>
 			</form>
 		</div>
 
 		<div class="card" style="max-width:960px;padding:16px 20px;margin-bottom:20px;">
-			<h2><?php esc_html_e( 'Add Surgical Dequeue Rule', 'eosite-asset-script-manager' ); ?></h2>
+			<h2><?php esc_html_e( 'Add Surgical Dequeue Rule', 'rockettrim' ); ?></h2>
 			<form method="post" action="">
 				<?php wp_nonce_field( 'eosite_rt_rule_nonce' ); ?>
 				<p style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
@@ -379,14 +379,14 @@ function eosite_rt_render_admin_page() {
 						<option value="post_type">Unload ON Post Type</option>
 					</select>
 					<input type="text" name="rule_pattern" placeholder="Prefix (e.g. /contact/) or post_type">
-					<button type="submit" name="eosite_rt_add_rule" class="button button-secondary"><?php esc_html_e( 'Add Unload Rule', 'eosite-asset-script-manager' ); ?></button>
+					<button type="submit" name="eosite_rt_add_rule" class="button button-secondary"><?php esc_html_e( 'Add Unload Rule', 'rockettrim' ); ?></button>
 				</p>
 			</form>
 			<table class="widefat striped" style="margin-top:12px;">
 				<thead><tr><th>Handle</th><th>Type</th><th>Scope</th><th>Pattern</th><th>Remove</th></tr></thead>
 				<tbody>
 					<?php if ( empty( $rules ) ) : ?>
-						<tr><td colspan="5"><?php esc_html_e( 'No custom handle dequeue rules active yet.', 'eosite-asset-script-manager' ); ?></td></tr>
+						<tr><td colspan="5"><?php esc_html_e( 'No custom handle dequeue rules active yet.', 'rockettrim' ); ?></td></tr>
 					<?php else : ?>
 						<?php foreach ( $rules as $r ) : ?>
 							<tr>
@@ -397,7 +397,7 @@ function eosite_rt_render_admin_page() {
 								<td>
 									<form method="post" action="">
 										<?php wp_nonce_field( 'eosite_rt_del_nonce' ); ?>
-										<button type="submit" name="eosite_rt_del_rule" value="<?php echo esc_attr( (string) $r['id'] ); ?>" class="button button-small"><?php esc_html_e( 'Delete', 'eosite-asset-script-manager' ); ?></button>
+										<button type="submit" name="eosite_rt_del_rule" value="<?php echo esc_attr( (string) $r['id'] ); ?>" class="button button-small"><?php esc_html_e( 'Delete', 'rockettrim' ); ?></button>
 									</form>
 								</td>
 							</tr>
@@ -408,8 +408,8 @@ function eosite_rt_render_admin_page() {
 		</div>
 
 		<div class="card" style="max-width:960px;padding:16px 20px;">
-			<h2><?php esc_html_e( 'Last Inspected Frontend Page Handles', 'eosite-asset-script-manager' ); ?></h2>
-			<p><?php esc_html_e( 'Visit any public page while logged in as admin and click "RocketTrim: Scan Assets" in the top bar (or append ?eosite_rt_scan=1) to capture its exact JS & CSS handles here.', 'eosite-asset-script-manager' ); ?></p>
+			<h2><?php esc_html_e( 'Last Inspected Frontend Page Handles', 'rockettrim' ); ?></h2>
+			<p><?php esc_html_e( 'Visit any public page while logged in as admin and click "RocketTrim: Scan Assets" in the top bar (or append ?eosite_rt_scan=1) to capture its exact JS & CSS handles here.', 'rockettrim' ); ?></p>
 			<?php if ( ! empty( $inspected['url'] ) ) : ?>
 				<p><strong>URL:</strong> <code><?php echo esc_html( (string) $inspected['url'] ); ?></code></p>
 				<p><strong>Scripts (<?php echo esc_html( (string) count( $inspected['scripts'] ?? array() ) ); ?>):</strong>
@@ -427,3 +427,4 @@ function eosite_rt_render_admin_page() {
 	</div>
 	<?php
 }
+

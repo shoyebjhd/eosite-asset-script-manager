@@ -1,10 +1,10 @@
-=== EOSITE RocketTrim - Script & Asset Manager ===
-Contributors: shoyebjhd
+=== RocketTrim - Script & Asset Unloader ===
+Contributors: abdullahalshoyeb
 Tags: performance, core-web-vitals, scripts, speed-optimization, preload
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Zero-bloat per-URL & per-post-type CSS/JS asset unloader, WooCommerce cart fragm
 
 == Description ==
 
-**EOSITE RocketTrim** replaces bloated optimization panels with a fast, surgical WordPress asset manager that adds zero frontend scripts or overhead.
+**RocketTrim - Script & Asset Unloader** replaces bloated optimization panels with a fast, surgical WordPress asset manager that adds zero frontend scripts or overhead.
 
 = Key Features =
 
@@ -23,5 +23,9 @@ Zero-bloat per-URL & per-post-type CSS/JS asset unloader, WooCommerce cart fragm
 
 == Changelog ==
 
+= 1.0.1 =
+* WordPress.org branding & Plugin Check compliance update.
+
 = 1.0.0 =
 * Initial production release with admin handle scanner, URL/post-type dequeue rules, global bloat toggles, and WOFF2 preload hints.
+
