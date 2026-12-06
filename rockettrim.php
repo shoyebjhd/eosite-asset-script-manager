@@ -3,7 +3,7 @@
  * Plugin Name:       RocketTrim
  * Plugin URI:        https://eosite.com/open-source/
  * Description:       Visual Perfmatters & WP Rocket script bloat manager: live frontend CSS/JS handle profiler with local file KB weight calculation, 1-click surgical dequeue rules per URL or post type, core bloat killers (emojis, oEmbed, dashicons, jQuery Migrate, WooCommerce cart fragments, Heartbeat throttle), WOFF2 font preloads & preconnect hints.
- * Version:           2.0.0
+ * Version:           2.1.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Abdullah Al Shoyeb
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'EOSITE_RT_VERSION', '2.0.0' );
+define( 'EOSITE_RT_VERSION', '2.1.0' );
 define( 'EOSITE_RT_URL', plugin_dir_url( __FILE__ ) );
 define( 'EOSITE_RT_OPT_CFG', 'eosite_rt_settings' );
 define( 'EOSITE_RT_OPT_RULES', 'eosite_rt_unload_rules' );
@@ -418,6 +418,19 @@ function eosite_rt_render_admin_page() {
 		$notice_msg = __( 'RocketTrim global asset settings saved.', 'rockettrim' );
 	}
 
+	if ( isset( $_POST['eosite_rt_apply_preset'] ) && check_admin_referer( 'eosite_rt_preset_nonce' ) ) {
+		$preset = sanitize_key( wp_unslash( $_POST['eosite_rt_apply_preset'] ) );
+		$curr   = eosite_rt_get_settings();
+		if ( 'editorial' === $preset ) {
+			$curr = array_merge( $curr, array( 'disable_emojis' => 1, 'disable_embeds' => 1, 'disable_dashicons' => 1, 'disable_jquery_mig' => 1, 'disable_wc_fragments' => 0, 'disable_self_pings' => 1, 'disable_shortlinks' => 1 ) );
+			$notice_msg = __( 'Applied Lean Editorial Blog preset cleanly.', 'rockettrim' );
+		} elseif ( 'woo' === $preset ) {
+			$curr = array_merge( $curr, array( 'disable_emojis' => 1, 'disable_embeds' => 1, 'disable_dashicons' => 1, 'disable_jquery_mig' => 0, 'disable_wc_fragments' => 1, 'disable_self_pings' => 1, 'disable_shortlinks' => 1 ) );
+			$notice_msg = __( 'Applied WooCommerce Cart-Only optimization preset.', 'rockettrim' );
+		}
+		update_option( EOSITE_RT_OPT_CFG, $curr, false );
+	}
+
 	if ( isset( $_POST['eosite_rt_add_rule'] ) && check_admin_referer( 'eosite_rt_rule_nonce' ) ) {
 		$handle  = isset( $_POST['rule_handle'] ) ? sanitize_key( wp_unslash( $_POST['rule_handle'] ) ) : '';
 		$kind    = ( isset( $_POST['rule_kind'] ) && 'style' === wp_unslash( $_POST['rule_kind'] ) ) ? 'style' : 'script';
@@ -632,7 +645,13 @@ function eosite_rt_render_admin_page() {
 
 			<div class="rt-tab-pane" data-pane="trims">
 				<div class="rt-panel">
-					<div class="rt-panel-head"><h2><?php esc_html_e( 'Global Core Bloat Killers', 'rockettrim' ); ?></h2></div>
+					<div class="rt-panel-head">
+						<h2><?php esc_html_e( 'Global Core Bloat Killers', 'rockettrim' ); ?></h2>
+					</div>
+					<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+						<form method="post" action=""><?php wp_nonce_field( 'eosite_rt_preset_nonce' ); ?><button type="submit" name="eosite_rt_apply_preset" value="editorial" class="rt-btn-sm"><?php esc_html_e( 'Preset: Lean Editorial Blog', 'rockettrim' ); ?></button></form>
+						<form method="post" action=""><?php wp_nonce_field( 'eosite_rt_preset_nonce' ); ?><button type="submit" name="eosite_rt_apply_preset" value="woo" class="rt-btn-sm"><?php esc_html_e( 'Preset: WooCommerce Checkout-Safe', 'rockettrim' ); ?></button></form>
+					</div>
 					<div class="rt-toggle-grid">
 						<label class="rt-toggle-card"><input type="checkbox" name="disable_emojis" value="1" <?php checked( 1, (int) $cfg['disable_emojis'] ); ?>><div><strong><?php esc_html_e( 'Remove WP Emojis (-18 KB)', 'rockettrim' ); ?></strong><span><?php esc_html_e( 'Strips wp-emoji-release.min.js and inline emoji CSS.', 'rockettrim' ); ?></span></div></label>
 						<label class="rt-toggle-card"><input type="checkbox" name="disable_embeds" value="1" <?php checked( 1, (int) $cfg['disable_embeds'] ); ?>><div><strong><?php esc_html_e( 'Disable wp-embed.min.js (-6 KB)', 'rockettrim' ); ?></strong><span><?php esc_html_e( 'Removes oEmbed frontend runtime when not embedding external WP cards.', 'rockettrim' ); ?></span></div></label>

@@ -1,33 +1,43 @@
 === RocketTrim ===
 Contributors: abdullahalshoyeb
-Tags: performance, assets, dequeue, core web vitals, fonts
+Tags: speed optimization, asset manager, dequeue scripts, core web vitals, font preload
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Visual WordPress script & stylesheet manager: live asset KB profiler, 1-click per-URL dequeue rules, core bloat killers & font preloads.
+Lightweight script & stylesheet manager: live asset KB profiler, per-URL dequeue rules, WordPress core bloat killers, defer & WOFF2 font preloads.
 
 == Description ==
 
-**RocketTrim** helps site owners and performance engineers strip unused plugin JavaScript/CSS across specific routes, eliminate WordPress core head bloat, and add WOFF2 font preloads + script defer without heavy dashboards.
+**RocketTrim** is a zero-bloat **WordPress Script Manager & Core Web Vitals asset optimizer** designed as a focused open-source alternative to heavy suites like Perfmatters and Asset CleanUp. Profile actual KB weights per URL, unload unused plugin CSS/JS per route, kill core head bloat, and configure WOFF2 preloads.
 
-= Key Features =
+### Key Features
 
-* **Frontend Asset Waterfall & Byte Profiler:** Click **RocketTrim: Scan Assets** in the Admin Bar to record every loaded CSS & JS handle with local file KB weight and plugin attribution.
-* **1-Click Per-Route Dequeue Rules:** Unload Contact Form 7, WooCommerce, or theme scripts everywhere, only by post type, or except matching URLs (`/contact/`, `/shop/`).
-* **Core Bloat Toggles:** Remove emojis (-18 KB), embeds (-6 KB), guest Dashicons (-32 KB), jQuery Migrate (-14 KB), WooCommerce Cart Fragments off cart/checkout, shortlinks, and self-pingbacks.
-* **Preload, Preconnect & Script Defer Studio:** Manage WOFF2 preloads, origin preconnect hints, and non-blocking script defers cleanly.
+* **Frontend Asset Waterfall & Byte Profiler:** Click **RocketTrim: Scan Assets** in the Admin Bar on any page to log every loaded JS & CSS handle with local file KB weight and plugin attribution.
+* **1-Click Stack Presets & Surgical Per-URL Dequeue Rules:** Apply verified `Lean Editorial Blog` or `WooCommerce Checkout-Safe` presets immediately, or unload plugin scripts by URL prefix, post type, or exclusion pattern.
+* **Core Bloat Killers:** Strip emojis (-18 KB), embeds (-6 KB), guest Dashicons (-32 KB), jQuery Migrate (-14 KB), WooCommerce Cart Fragments off cart/checkout, shortlinks, self-pingbacks, and throttle Heartbeat API.
+* **Font Preloads, Preconnect & Script Defer Studio:** Inject WOFF2 preload hints, third-party preconnect headers, and non-blocking `defer` attributes cleanly.
 
 == Installation ==
 
 1. Upload `rockettrim.zip` via **Plugins -> Add New -> Upload Plugin** and activate.
-2. Open **Settings -> RocketTrim** to scan assets and configure bloat killers.
+2. Open **Settings -> RocketTrim** to scan assets, apply a preset, and trim bloat.
+
+== Frequently Asked Questions ==
+
+= Will unloading WooCommerce Cart Fragments break Cart or Checkout pages? =
+No. RocketTrim automatically skips unloading Cart Fragments whenever visitors are on Cart or Checkout routes.
+
+= Does RocketTrim require page caching to speed up sites? =
+No. Stripping unused CSS and JavaScript shrinks HTML payload and improves INP/LCP immediately even alongside LiteSpeed Cache, Cloudflare, or native hosting.
 
 == Changelog ==
 
+= 2.1.0 =
+* Added 1-click Lean Editorial Blog and WooCommerce Checkout-Safe optimization presets cleanly in Core Bloat Killers tab.
+
 = 2.0.0 =
-* Redesigned Asset Studio with Lean Score SVG ring, JS/CSS byte-weight chart, local file KB profiler, 1-click handle unload, preconnect origins, and script defer rules.
-* Fixed text-domain alignment and header compliance for WordPress 7.1.
+* Redesigned Asset Studio with Lean Score SVG ring, JS/CSS byte-weight bar, local file KB profiler, preconnect origins, and defer manager.
