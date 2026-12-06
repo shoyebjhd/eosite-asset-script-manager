@@ -4,7 +4,7 @@ Tags: speed optimization, asset manager, dequeue scripts, core web vitals, font 
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.1.0
+Stable tag: 2.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -35,6 +35,9 @@ No. RocketTrim automatically skips unloading Cart Fragments whenever visitors ar
 No. Stripping unused CSS and JavaScript shrinks HTML payload and improves INP/LCP immediately even alongside LiteSpeed Cache, Cloudflare, or native hosting.
 
 == Changelog ==
+
+= 2.2.0 =
+* Added WP-Admin mobile & tablet responsiveness (`<= 782px`), full-width handle filter input, and stacked toggle grids.
 
 = 2.1.0 =
 * Added 1-click Lean Editorial Blog and WooCommerce Checkout-Safe optimization presets cleanly in Core Bloat Killers tab.

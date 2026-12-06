@@ -3,7 +3,7 @@
  * Plugin Name:       RocketTrim
  * Plugin URI:        https://eosite.com/open-source/
  * Description:       Visual Perfmatters & WP Rocket script bloat manager: live frontend CSS/JS handle profiler with local file KB weight calculation, 1-click surgical dequeue rules per URL or post type, core bloat killers (emojis, oEmbed, dashicons, jQuery Migrate, WooCommerce cart fragments, Heartbeat throttle), WOFF2 font preloads & preconnect hints.
- * Version:           2.1.0
+ * Version:           2.2.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Abdullah Al Shoyeb
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'EOSITE_RT_VERSION', '2.1.0' );
+define( 'EOSITE_RT_VERSION', '2.2.0' );
 define( 'EOSITE_RT_URL', plugin_dir_url( __FILE__ ) );
 define( 'EOSITE_RT_OPT_CFG', 'eosite_rt_settings' );
 define( 'EOSITE_RT_OPT_RULES', 'eosite_rt_unload_rules' );
