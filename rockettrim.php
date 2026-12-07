@@ -3,7 +3,7 @@
  * Plugin Name:       RocketTrim
  * Plugin URI:        https://eosite.com/open-source/
  * Description:       Visual Perfmatters & WP Rocket script bloat manager: live frontend CSS/JS handle profiler with local file KB weight calculation, 1-click surgical dequeue rules per URL or post type, core bloat killers (emojis, oEmbed, dashicons, jQuery Migrate, WooCommerce cart fragments, Heartbeat throttle), WOFF2 font preloads & preconnect hints.
- * Version:           2.3.0
+ * Version:           2.3.1
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Abdullah Al Shoyeb
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'EOSITE_RT_VERSION', '2.3.0' );
+define( 'EOSITE_RT_VERSION', '2.3.1' );
 define( 'EOSITE_RT_URL', plugin_dir_url( __FILE__ ) );
 define( 'EOSITE_RT_OPT_CFG', 'eosite_rt_settings' );
 define( 'EOSITE_RT_OPT_RULES', 'eosite_rt_unload_rules' );
@@ -234,16 +234,20 @@ add_action(
 add_filter(
 	'script_loader_tag',
 	static function ( $tag, $handle ) {
-		if ( is_admin() || false !== strpos( $tag, 'defer' ) ) {
+		if ( is_admin() || wp_doing_ajax() || is_customize_preview() || false !== strpos( $tag, 'data-rt-delay-src' ) ) {
+			return $tag;
+		}
+		if ( in_array( $handle, array( 'jquery', 'jquery-core', 'wp-i18n', 'wp-hooks' ), true ) ) {
 			return $tag;
 		}
 		$cfg     = eosite_rt_get_settings();
 		$handles = array_filter( array_map( 'sanitize_key', preg_split( '/[\r\n,]+/', (string) $cfg['defer_handles'] ) ?: array() ) );
 		$delays  = array_filter( array_map( 'sanitize_key', preg_split( '/[\r\n,]+/', (string) $cfg['delay_handles'] ) ?: array() ) );
 		if ( in_array( $handle, $delays, true ) && false !== strpos( $tag, ' src=' ) ) {
-			return preg_replace( '#\ssrc=(["\'])([^"\']+)\1#i', ' type="text/plain" data-rt-delay-src="$2"', $tag, 1 ) ?: $tag;
+			$clean_tag = (string) preg_replace( '#\stype=(["\'])[^"\']*\1#i', '', $tag );
+			return preg_replace( '#\ssrc=(["\'])([^"\']+)\1#i', ' type="text/plain" data-rt-delay-src="$2"', $clean_tag, 1 ) ?: $tag;
 		}
-		if ( in_array( $handle, $handles, true ) ) {
+		if ( false === strpos( $tag, ' defer' ) && in_array( $handle, $handles, true ) ) {
 			return str_replace( ' src=', ' defer src=', $tag );
 		}
 		return $tag;
@@ -620,6 +624,7 @@ function eosite_rt_render_admin_page() {
 						<span class="rt-muted">
 							<?php
 							echo ! empty( $inspected['url'] )
+								/* translators: %s: Relative or full target URL probed during asset scan. */
 								? esc_html( sprintf( __( 'Target: %s', 'rockettrim' ), (string) $inspected['url'] ) )
 								: esc_html__( 'Click "Scan Homepage Assets Live" above or use Admin Bar -> RocketTrim: Scan Assets on any page.', 'rockettrim' );
 							?>

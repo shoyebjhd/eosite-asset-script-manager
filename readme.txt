@@ -4,7 +4,7 @@ Tags: speed optimization, asset manager, dequeue scripts, core web vitals, font 
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.3.0
+Stable tag: 2.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -35,6 +35,9 @@ No. RocketTrim automatically skips unloading Cart Fragments whenever visitors ar
 No. Stripping unused CSS and JavaScript shrinks HTML payload and improves INP/LCP immediately even alongside LiteSpeed Cache, Cloudflare, or native hosting.
 
 == Changelog ==
+
+= 2.3.1 =
+* Stripped duplicate type attributes before delaying scripts, exempted core dependencies/customizer from delay, and added translator comments.
 
 = 2.3.0 =
 * Added Delay JS Handles Until User Interaction (INP Booster) and Remove ?ver= Static Query Strings toggle.
