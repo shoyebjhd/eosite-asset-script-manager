@@ -3,7 +3,7 @@
  * Plugin Name:       RocketTrim
  * Plugin URI:        https://eosite.com/open-source/
  * Description:       Visual Perfmatters & WP Rocket script bloat manager: live frontend CSS/JS handle profiler with local file KB weight calculation, 1-click surgical dequeue rules per URL or post type, core bloat killers (emojis, oEmbed, dashicons, jQuery Migrate, WooCommerce cart fragments, Heartbeat throttle), WOFF2 font preloads & preconnect hints.
- * Version:           2.2.0
+ * Version:           2.3.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Abdullah Al Shoyeb
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'EOSITE_RT_VERSION', '2.2.0' );
+define( 'EOSITE_RT_VERSION', '2.3.0' );
 define( 'EOSITE_RT_URL', plugin_dir_url( __FILE__ ) );
 define( 'EOSITE_RT_OPT_CFG', 'eosite_rt_settings' );
 define( 'EOSITE_RT_OPT_RULES', 'eosite_rt_unload_rules' );
@@ -37,10 +37,12 @@ function eosite_rt_get_settings() {
 		'disable_wc_fragments' => 0,
 		'disable_self_pings'   => 1,
 		'disable_shortlinks'   => 1,
+		'remove_ver_query'     => 0,
 		'heartbeat_interval'   => 60,
 		'preload_fonts'        => '',
 		'preconnect_origins'   => '',
 		'defer_handles'        => '',
+		'delay_handles'        => '',
 	);
 	$saved = get_option( EOSITE_RT_OPT_CFG, array() );
 	if ( ! is_array( $saved ) ) {
@@ -237,6 +239,10 @@ add_filter(
 		}
 		$cfg     = eosite_rt_get_settings();
 		$handles = array_filter( array_map( 'sanitize_key', preg_split( '/[\r\n,]+/', (string) $cfg['defer_handles'] ) ?: array() ) );
+		$delays  = array_filter( array_map( 'sanitize_key', preg_split( '/[\r\n,]+/', (string) $cfg['delay_handles'] ) ?: array() ) );
+		if ( in_array( $handle, $delays, true ) && false !== strpos( $tag, ' src=' ) ) {
+			return preg_replace( '#\ssrc=(["\'])([^"\']+)\1#i', ' type="text/plain" data-rt-delay-src="$2"', $tag, 1 ) ?: $tag;
+		}
 		if ( in_array( $handle, $handles, true ) ) {
 			return str_replace( ' src=', ' defer src=', $tag );
 		}
@@ -244,6 +250,46 @@ add_filter(
 	},
 	10,
 	2
+);
+
+/**
+ * Remove ?ver= query strings on frontend static assets & emit tiny JS delay loader when configured.
+ */
+add_filter(
+	'script_loader_src',
+	static function ( $src ) {
+		$cfg = eosite_rt_get_settings();
+		if ( ! is_admin() && ! empty( $cfg['remove_ver_query'] ) && is_string( $src ) ) {
+			return remove_query_arg( 'ver', $src );
+		}
+		return $src;
+	}
+);
+add_filter(
+	'style_loader_src',
+	static function ( $src ) {
+		$cfg = eosite_rt_get_settings();
+		if ( ! is_admin() && ! empty( $cfg['remove_ver_query'] ) && is_string( $src ) ) {
+			return remove_query_arg( 'ver', $src );
+		}
+		return $src;
+	}
+);
+add_action(
+	'wp_footer',
+	static function () {
+		if ( is_admin() || ! function_exists( 'wp_print_inline_script_tag' ) ) {
+			return;
+		}
+		$cfg    = eosite_rt_get_settings();
+		$delays = array_filter( array_map( 'sanitize_key', preg_split( '/[\r\n,]+/', (string) $cfg['delay_handles'] ) ?: array() ) );
+		if ( empty( $delays ) ) {
+			return;
+		}
+		$js = "(function(){var f=false;function g(){if(f)return;f=true;document.querySelectorAll('script[data-rt-delay-src]').forEach(function(e){var s=document.createElement('script');s.src=e.getAttribute('data-rt-delay-src');s.async=false;document.body.appendChild(s);});}['mousemove','touchstart','keydown','scroll'].forEach(function(ev){window.addEventListener(ev,g,{once:true,passive:true});});setTimeout(g,5000);})();";
+		wp_print_inline_script_tag( $js, array( 'id' => 'rockettrim-delay-loader' ) );
+	},
+	95
 );
 
 /**
@@ -409,10 +455,12 @@ function eosite_rt_render_admin_page() {
 			'disable_wc_fragments' => isset( $_POST['disable_wc_fragments'] ) ? 1 : 0,
 			'disable_self_pings'   => isset( $_POST['disable_self_pings'] ) ? 1 : 0,
 			'disable_shortlinks'   => isset( $_POST['disable_shortlinks'] ) ? 1 : 0,
+			'remove_ver_query'     => isset( $_POST['remove_ver_query'] ) ? 1 : 0,
 			'heartbeat_interval'   => isset( $_POST['heartbeat_interval'] ) ? max( 15, min( 300, absint( wp_unslash( $_POST['heartbeat_interval'] ) ) ) ) : 60,
 			'preload_fonts'        => isset( $_POST['preload_fonts'] ) ? sanitize_textarea_field( wp_unslash( $_POST['preload_fonts'] ) ) : '',
 			'preconnect_origins'   => isset( $_POST['preconnect_origins'] ) ? sanitize_textarea_field( wp_unslash( $_POST['preconnect_origins'] ) ) : '',
 			'defer_handles'        => isset( $_POST['defer_handles'] ) ? sanitize_textarea_field( wp_unslash( $_POST['defer_handles'] ) ) : '',
+			'delay_handles'        => isset( $_POST['delay_handles'] ) ? sanitize_textarea_field( wp_unslash( $_POST['delay_handles'] ) ) : '',
 		);
 		update_option( EOSITE_RT_OPT_CFG, $next, false );
 		$notice_msg = __( 'RocketTrim global asset settings saved.', 'rockettrim' );
@@ -660,6 +708,7 @@ function eosite_rt_render_admin_page() {
 						<label class="rt-toggle-card"><input type="checkbox" name="disable_wc_fragments" value="1" <?php checked( 1, (int) $cfg['disable_wc_fragments'] ); ?>><div><strong><?php esc_html_e( 'Woo Cart Fragments Only in Cart/Checkout (-9 KB + AJAX)', 'rockettrim' ); ?></strong><span><?php esc_html_e( 'Eliminates ?wc-ajax=get_refreshed_fragments TTFB hit on content pages.', 'rockettrim' ); ?></span></div></label>
 						<label class="rt-toggle-card"><input type="checkbox" name="disable_shortlinks" value="1" <?php checked( 1, (int) $cfg['disable_shortlinks'] ); ?>><div><strong><?php esc_html_e( 'Strip Shortlinks, RSD & WLW Links', 'rockettrim' ); ?></strong><span><?php esc_html_e( 'Cleans unused head discovery metadata tags.', 'rockettrim' ); ?></span></div></label>
 						<label class="rt-toggle-card"><input type="checkbox" name="disable_self_pings" value="1" <?php checked( 1, (int) $cfg['disable_self_pings'] ); ?>><div><strong><?php esc_html_e( 'Disable Self-Pingbacks', 'rockettrim' ); ?></strong><span><?php esc_html_e( 'Prevents internal post links from generating pingback comments.', 'rockettrim' ); ?></span></div></label>
+						<label class="rt-toggle-card"><input type="checkbox" name="remove_ver_query" value="1" <?php checked( 1, (int) $cfg['remove_ver_query'] ); ?>><div><strong><?php esc_html_e( 'Strip ?ver= Static Query Strings', 'rockettrim' ); ?></strong><span><?php esc_html_e( 'Improves CDN proxy asset cacheability on JS/CSS URLs.', 'rockettrim' ); ?></span></div></label>
 						<div class="rt-toggle-card"><div><strong><label for="heartbeat_interval"><?php esc_html_e( 'Heartbeat API Interval (Seconds)', 'rockettrim' ); ?></label></strong><input type="number" id="heartbeat_interval" name="heartbeat_interval" min="15" max="300" value="<?php echo esc_attr( (string) $cfg['heartbeat_interval'] ); ?>" class="small-text"> <span>(15–300s)</span></div></div>
 					</div>
 					<p><button type="submit" name="eosite_rt_save" class="rt-btn rt-btn-primary"><?php esc_html_e( 'Save Global Optimizations', 'rockettrim' ); ?></button></p>
@@ -678,6 +727,9 @@ function eosite_rt_render_admin_page() {
 						</label>
 						<label><strong><?php esc_html_e( 'Defer Frontend Script Handles (comma or newline separated)', 'rockettrim' ); ?></strong>
 							<textarea name="defer_handles" rows="2" class="large-text code" placeholder="contact-form-7, swiper-js"><?php echo esc_textarea( (string) $cfg['defer_handles'] ); ?></textarea>
+						</label>
+						<label><strong><?php esc_html_e( 'Delay JS Handles Until First Interaction (INP Booster)', 'rockettrim' ); ?></strong>
+							<textarea name="delay_handles" rows="2" class="large-text code" placeholder="crisp-chat, hubspot-tracking, tawk-widget"><?php echo esc_textarea( (string) $cfg['delay_handles'] ); ?></textarea>
 						</label>
 					</div>
 					<p><button type="submit" name="eosite_rt_save" class="rt-btn rt-btn-primary"><?php esc_html_e( 'Save Resource Hints', 'rockettrim' ); ?></button></p>
