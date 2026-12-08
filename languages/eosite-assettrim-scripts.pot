@@ -1,0 +1,526 @@
+# Copyright (C) 2026 Abdullah Al Shoyeb
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: EOSITE AssetTrim – Script Manager & Bloat Cleaner 2.5.0\n"
+"Report-Msgid-Bugs-To: https://eosite.com/open-source/\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: eosite-assettrim-scripts\n"
+
+#: includes/class-eosite-atrim-admin.php:31
+msgid "EOSITE AssetTrim"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:32
+msgid "AssetTrim"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:47
+msgid "Open Studio"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:73
+msgid "AssetTrim settings saved."
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:74
+msgid "Optimization preset applied."
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:75
+msgid "Defaults restored."
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:76
+msgid "Caution: This is a core or checkout-critical handle. Dequeuing or delaying it may break interactive pages. Confirm adding rule?"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:77
+msgid "Enter a valid script or style handle first."
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:78
+msgid "Rule added. Click Save Settings to apply."
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:79
+msgid "Handle queued for interaction delay."
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:80
+msgid "Request failed. Please retry."
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:81
+msgid "Remove"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:82
+msgid "Critical Handle"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:83
+msgid "Active"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:84
+msgid "Paused"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:105
+msgid "Disable WP Emojis"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:105
+msgid "Removes wp-emoji-release.min.js and inline emoji styles."
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:106
+msgid "Disable oEmbed Script"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:106
+msgid "Removes wp-embed.js and oEmbed discovery head links."
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:107
+msgid "Strip Legacy Head Meta"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:107
+msgid "Removes RSD, WLW Manifest, Shortlink, REST link, and WP generator."
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:108
+msgid "Remove RSS Feed Head Links"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:108
+msgid "Removes automatic RSS & comment feed link tags from <head>."
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:109
+msgid "Disable Guest Dashicons"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:109
+msgid "Stops loading ~35 KB dashicons.min.css for logged-out visitors."
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:110
+msgid "Disable XML-RPC & Pingback Header"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:110
+msgid "Blocks XML-RPC endpoint and removes X-Pingback HTTP header."
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:111
+msgid "Remove jQuery Migrate (Guests)"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:111
+msgid "Drops legacy jquery-migrate wrapper for logged-out frontend traffic."
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:112
+msgid "Disable Self-Pingbacks"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:112
+msgid "Prevents WordPress from pinging your own internal links."
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:113
+msgid "Strip ?ver= Query Strings"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:113
+msgid "Optional cache-key cleanup for static CSS/JS on public pages."
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:114
+msgid "Trim WooCommerce Cart Fragments"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:114
+msgid "Dequeues wc-cart-fragments AJAX polling outside cart, checkout & shop."
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:126
+msgid "EOSITE PERFORMANCE STUDIO"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:129
+msgid "EOSITE AssetTrim – Script Manager & Bloat Cleaner"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:130
+msgid "Eliminate render-blocking assets with conditional dequeue rules, critical-handle guardrails, interaction-driven JS delay, LCP preloads, and live asset profiling."
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:133
+msgid "Launch Live Waterfall Scan"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:134
+msgid "Save All Settings"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:142
+msgid "Trim Core WordPress Bloat"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:143
+msgid "Pick a safe starter preset or toggle individual head/script trims."
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:149
+msgid "Profile Live Asset Waterfall"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:150
+msgid "Scan the homepage to inspect exact handles & KB weight."
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:156
+msgid "Apply Rules & LCP Preloads"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:157
+msgid "Conditionally dequeue unused assets and preload LCP hero media."
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:169
+msgid "Trim Readiness"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:171
+msgid "Zero external APIs · 100% local"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:175
+msgid "Bloat Toggles Active"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:177
+msgid "Core & WooCommerce overhead"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:180
+msgid "Conditional Dequeue Rules"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:182
+msgid "Protected by dependency alerts"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:185
+msgid "Delayed JS & Hints"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:187
+msgid "Delayed patterns / preload hints"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:192
+msgid "Bloat Cleaner & Presets"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:193
+msgid "Script & Style Manager"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:194
+msgid "JS Delay & LCP Hints"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:195
+msgid "Live Waterfall Scan"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:201
+msgid "1-Click Safe Starter Presets"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:202
+msgid "Reset Defaults"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:209
+msgid "Apply Preset"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:218
+msgid "Core Bloat Removal"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:235
+msgid "WordPress Heartbeat API Controller"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:237
+msgid "Reduce admin-ajax.php CPU spikes without breaking post autosave locks."
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:240
+msgid "Frontend Heartbeat"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:242
+msgid "Disable (Recommended)"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:243
+msgid "Throttle to 60 seconds"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:244 includes/class-eosite-atrim-admin.php:252
+msgid "WordPress Default"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:248
+msgid "WP-Admin Dashboard Heartbeat"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:250
+msgid "Throttle to 60 seconds (Recommended)"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:251
+msgid "Disable outside Post Editor"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:256
+msgid "Post & Block Editor Heartbeat"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:258
+msgid "60 seconds (Balanced)"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:259
+msgid "30 seconds"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:260
+msgid "120 seconds"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:261
+msgid "WordPress Default (15s)"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:272
+msgid "Conditional Script & Style Dequeue Rules"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:274
+msgid "Dequeue unused plugin scripts or stylesheets on specific page scopes. Core & checkout-critical handles display a dependency safety warning."
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:277
+msgid "Handle (e.g. contact-form-7)"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:279
+msgid "Script (JS)"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:280
+msgid "Style (CSS)"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:283
+msgid "Everywhere (Frontend)"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:284 includes/class-eosite-atrim-admin.php:346
+msgid "Front Page Only"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:285
+msgid "Single Posts Only"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:286
+msgid "Static Pages Only"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:287
+msgid "Outside WooCommerce Pages"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:288
+msgid "URL Contains Substring"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:290
+msgid "URL match (optional)"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:291
+msgid "Add Rule"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:298 includes/class-eosite-atrim-admin.php:388 includes/class-eosite-atrim-engine.php:885
+msgid "Handle"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:299 includes/class-eosite-atrim-admin.php:389 includes/class-eosite-atrim-engine.php:886
+msgid "Type"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:300
+msgid "Scope"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:301
+msgid "Status"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:302
+msgid "Actions"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:315
+msgid "Interaction-Driven JS Delay Engine"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:317
+msgid "Delays matched non-critical scripts until the first scroll, tap, click, or keypress (or failsafe timeout) for logged-out visitors."
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:321
+msgid "Enable JS Delay Loader on Public Frontend"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:324
+msgid "Failsafe Auto-Load Timeout (seconds, 2–15)"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:328
+msgid "Delayed Script Handles or URL Substrings (one per line)"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:336
+msgid "Core Web Vitals: LCP & Resource Hints"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:340
+msgid "LCP Hero Image Preload URL (fetchpriority=\"high\")"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:344
+msgid "LCP Preload Scope"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:347
+msgid "All Frontend Pages"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:351
+msgid "Critical Font Preloads (.woff2 / .woff, one URL per line)"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:355
+msgid "Preconnect & DNS-Prefetch Origins (one origin per line)"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:366
+msgid "Captured Frontend Asset Waterfall"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:367
+msgid "Rescan Homepage"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:370
+msgid "No waterfall scan captured yet. Click \"Launch Live Waterfall Scan\" above (or \"AssetTrim Scan\" in your frontend WP Admin Bar) to record every loaded script, style, and local file size."
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:376
+msgid "Last scan on %1$s: %2$d assets totaling %3$s KB (recorded %4$s UTC)."
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:390 includes/class-eosite-atrim-engine.php:887
+msgid "Size"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:391
+msgid "Quick Action"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:400 includes/class-eosite-atrim-engine.php:897
+msgid "Critical"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:404 includes/class-eosite-atrim-engine.php:901
+msgid "External"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:406
+msgid "Dequeue"
+msgstr ""
+
+#: includes/class-eosite-atrim-admin.php:408
+msgid "Delay JS"
+msgstr ""
+
+#: includes/class-eosite-atrim-engine.php:89
+msgid "Lean Editorial"
+msgstr ""
+
+#: includes/class-eosite-atrim-engine.php:90
+msgid "Strips emojis, embeds, head meta, logged-out dashicons, XML-RPC, self-pingbacks, and throttles Heartbeat to 60s."
+msgstr ""
+
+#: includes/class-eosite-atrim-engine.php:109
+msgid "WooCommerce Safe"
+msgstr ""
+
+#: includes/class-eosite-atrim-engine.php:110
+msgid "Removes core bloat and disables cart fragments off cart/checkout while preserving jQuery and checkout handlers."
+msgstr ""
+
+#: includes/class-eosite-atrim-engine.php:129
+msgid "Minimal Core"
+msgstr ""
+
+#: includes/class-eosite-atrim-engine.php:130
+msgid "Conservative footprint: removes emojis, legacy head meta tags, and self-pingbacks only."
+msgstr ""
+
+#: includes/class-eosite-atrim-engine.php:740
+msgid "Close AssetTrim Scan"
+msgstr ""
+
+#: includes/class-eosite-atrim-engine.php:740
+msgid "AssetTrim Scan"
+msgstr ""
+
+#: includes/class-eosite-atrim-engine.php:865
+msgid "EOSITE AssetTrim — Live Waterfall Scan"
+msgstr ""
+
+#: includes/class-eosite-atrim-engine.php:870
+msgid "%1$d assets · %2$s KB measured"
+msgstr ""
+
+#: includes/class-eosite-atrim-engine.php:878
+msgid "Manage in Studio"
+msgstr ""
+
+#: includes/class-eosite-atrim-engine.php:879
+msgid "Close"
+msgstr ""
+
+#: includes/class-eosite-atrim-engine.php:888
+msgid "Source"
+msgstr ""
+
+#: includes/class-eosite-atrim-rest.php:132
+msgid "Unknown optimization preset."
+msgstr ""
