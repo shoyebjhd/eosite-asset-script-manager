@@ -3,20 +3,21 @@
 ![WordPress 6.2–7.1](https://img.shields.io/badge/WordPress-6.2%E2%80%937.1-21759b?style=flat-square)
 ![PHP 7.4–8.3](https://img.shields.io/badge/PHP-7.4%E2%80%938.3-777bb4?style=flat-square)
 ![License GPLv2+](https://img.shields.io/badge/License-GPLv2%2B-10b981?style=flat-square)
-![Release v2.5.0](https://img.shields.io/badge/Release-v2.5.0-6366f1?style=flat-square)
+![Release v2.6.0](https://img.shields.io/badge/Release-v2.6.0-6366f1?style=flat-square)
 
-Visual frontend script & style dequeue manager with dependency guardrails, interaction-driven JS delay, LCP preloads & WordPress bloat cleaner.
+Visual frontend JS/CSS dequeue manager with post-type rules, JSON blueprint export/import, dependency guardrails, JS delay & bloat cleaner.
 
-- **Direct WordPress Install ZIP (v2.5.0):** [eosite-assettrim-scripts.zip](https://github.com/shoyebjhd/eosite-asset-script-manager/releases/latest/download/eosite-assettrim-scripts.zip)
+- **Direct WordPress Install ZIP (v2.6.0):** [eosite-assettrim-scripts.zip](https://github.com/shoyebjhd/eosite-asset-script-manager/releases/latest/download/eosite-assettrim-scripts.zip)
+- **Try Live in Browser (WordPress Playground):** [Launch Interactive Demo](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/shoyebjhd/eosite-asset-script-manager/main/.wordpress-org/blueprints/blueprint.json)
 - **EOSITE Open-Source Hub & Companion Tools:** [https://eosite.com/open-source/#eosite-assettrim-scripts](https://eosite.com/open-source/#eosite-assettrim-scripts)
 - **Plugin Slug / Text Domain:** `eosite-assettrim-scripts`
 - **Author:** [Abdullah Al Shoyeb](https://eosite.com/about/) (`@abdullahalshoyeb` / `@shoyebjhd`)
 
-## Highlights in v2.5.0
+## Highlights in v2.6.0
 
+- New in v2.6.0: **Per-Post-Type Dequeue Matrix**, **Settings & Handle Rules JSON Blueprint Export/Import**, and WP-CLI `export` / `import`
 - Conditional frontend JS/CSS handle dequeue manager with Critical Handle dependency guardrails (`jquery`, `wc-checkout`, `elementor-frontend`)
-- 3 one-click safe presets (`Lean Editorial`, `WooCommerce Safe`, `Minimal Core`), 10 core bloat toggles, and Heartbeat API throttling
-- Interaction-driven JS delay loader (`wp_print_inline_script_tag()`), LCP hero image `fetchpriority="high"` & `.woff2` font preloads, and Admin Bar live asset waterfall scanner
+- 3 starter presets, interaction-driven JS delay loader, LCP preloads, Heartbeat throttling, and Admin Bar live asset waterfall scanner
 - WordPress 7.1 + PHP 8.3 verified: 0 PCP errors, 0 warnings
 
 ## Quick Installation

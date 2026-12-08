@@ -4,7 +4,7 @@ Tags: script manager, bloat cleaner, core web vitals, delay javascript, preload
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.5.0
+Stable tag: 2.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,8 +40,10 @@ Check AssetTrim readiness or apply a preset directly from the command line:
 `wp eosite-atrim status`
 `wp eosite-atrim preset woo_safe`
 `wp eosite-atrim preset lean_editorial`
+`wp eosite-atrim export`
+`wp eosite-atrim import blueprint.json`
 
-Authenticated admin REST endpoints live under `eosite-atrim/v1` (`/apply-preset`, `/save-bloat`, `/save-rule`, `/delete-rule`, `/save-delay`, `/save-hints`).
+Authenticated admin REST endpoints live under `eosite-atrim/v1` (`/settings`, `/preset`, `/reset`, `/export`, `/import`).
 
 ### Privacy & External Services
 
@@ -89,6 +91,10 @@ Yes. Under **JS Delay & LCP Preloads**, enter your hero image URL to emit `<link
 
 == Changelog ==
 
+= 2.6.0 =
+* Added **Per-Post-Type Dequeue Matrix** with `post_type` and `except_post_type` scopes (allowing rules like dequeuing `contact-form-7` or `wc-*` CSS everywhere except specific post types or URL slugs) and interactive Studio quick-pick pills.
+* Added portable **Blueprint JSON Export & Import** via REST (`GET /eosite-atrim/v1/export`, `POST /eosite-atrim/v1/import`), Studio UI controls, and WP-CLI `wp eosite-atrim export` / `import` (using `WP_Filesystem` cleanly).
+
 = 2.5.0 =
 * Expanded WordPress.org technical SEO documentation, Core Web Vitals usage playbooks, WP-CLI examples, and FAQs.
 * Verified full WordPress 7.1 and PHP 8.3 compatibility with zero Plugin Check errors or warnings.
@@ -102,6 +108,9 @@ Yes. Under **JS Delay & LCP Preloads**, enter your hero image URL to emit `<link
 * Added interaction-driven script delay loader via `wp_print_inline_script_tag()` and font preloads.
 
 == Upgrade Notice ==
+
+= 2.6.0 =
+Adds per-post-type script/style dequeue targeting matrix, portable Blueprint JSON export/import, and `wp eosite-atrim export` / `import`.
 
 = 2.5.0 =
 Maintenance and documentation polish release verifying full WordPress 7.1 and PHP 8.3 compatibility with zero Plugin Check warnings.

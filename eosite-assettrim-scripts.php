@@ -3,7 +3,7 @@
  * Plugin Name:       EOSITE AssetTrim – Script Manager & Bloat Cleaner
  * Plugin URI:        https://eosite.com/open-source/
  * Description:       Visual frontend script & style dequeue manager with critical-handle dependency guardrails, interaction-driven JS delay loader, LCP hero image & font preloads, WordPress bloat cleaner, Heartbeat controller, and live asset waterfall profiler.
- * Version:           2.5.0
+ * Version:           2.6.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Abdullah Al Shoyeb
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'EOSITE_ATRIM_VERSION', '2.5.0' );
+define( 'EOSITE_ATRIM_VERSION', '2.6.0' );
 define( 'EOSITE_ATRIM_PATH', plugin_dir_path( __FILE__ ) );
 define( 'EOSITE_ATRIM_URL', plugin_dir_url( __FILE__ ) );
 define( 'EOSITE_ATRIM_BASENAME', plugin_basename( __FILE__ ) );

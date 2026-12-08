@@ -252,7 +252,7 @@ class Eosite_Atrim_Engine {
 		if ( ! is_array( $raw ) ) {
 			return array();
 		}
-		$allowed_scopes = array( 'everywhere', 'front_page', 'posts', 'pages', 'non_woo', 'url_contains' );
+		$allowed_scopes = array( 'everywhere', 'front_page', 'posts', 'pages', 'non_woo', 'url_contains', 'post_type', 'except_post_type' );
 		$clean          = array();
 		$seen           = array();
 
@@ -269,20 +269,22 @@ class Eosite_Atrim_Engine {
 			if ( ! in_array( $scope, $allowed_scopes, true ) ) {
 				$scope = 'everywhere';
 			}
-			$match   = isset( $row['match'] ) ? sanitize_text_field( trim( (string) $row['match'] ) ) : '';
-			$enabled = ! isset( $row['enabled'] ) || ! empty( $row['enabled'] );
-			$key     = $type . '|' . $handle . '|' . $scope . '|' . $match;
+			$post_type = self::sanitize_post_type_csv( isset( $row['post_type'] ) ? (string) $row['post_type'] : '' );
+			$match     = isset( $row['match'] ) ? sanitize_text_field( trim( (string) $row['match'] ) ) : '';
+			$enabled   = ! isset( $row['enabled'] ) || ! empty( $row['enabled'] );
+			$key       = $type . '|' . $handle . '|' . $scope . '|' . $post_type . '|' . $match;
 
 			if ( isset( $seen[ $key ] ) ) {
 				continue;
 			}
 			$seen[ $key ] = true;
 			$clean[]      = array(
-				'handle'  => $handle,
-				'type'    => $type,
-				'scope'   => $scope,
-				'match'   => $match,
-				'enabled' => $enabled,
+				'handle'    => $handle,
+				'type'      => $type,
+				'scope'     => $scope,
+				'post_type' => $post_type,
+				'match'     => $match,
+				'enabled'   => $enabled,
 			);
 			if ( count( $clean ) >= 100 ) {
 				break;
@@ -290,6 +292,27 @@ class Eosite_Atrim_Engine {
 		}
 
 		return $clean;
+	}
+
+	/**
+	 * Sanitize comma-separated post type slugs.
+	 *
+	 * @param string $raw Comma-separated post type list.
+	 * @return string
+	 */
+	public static function sanitize_post_type_csv( $raw ) {
+		$parts = preg_split( '/[\s,]+/', strtolower( trim( (string) $raw ) ) );
+		if ( ! is_array( $parts ) ) {
+			return '';
+		}
+		$out = array();
+		foreach ( $parts as $pt ) {
+			$slug = sanitize_key( $pt );
+			if ( '' !== $slug ) {
+				$out[] = $slug;
+			}
+		}
+		return implode( ',', array_values( array_unique( $out ) ) );
 	}
 
 	/**
@@ -539,11 +562,21 @@ class Eosite_Atrim_Engine {
 		if ( empty( $rule['enabled'] ) ) {
 			return false;
 		}
-		$scope = isset( $rule['scope'] ) ? (string) $rule['scope'] : 'everywhere';
+		$scope      = isset( $rule['scope'] ) ? (string) $rule['scope'] : 'everywhere';
+		$post_types = array_values( array_filter( explode( ',', self::sanitize_post_type_csv( (string) ( $rule['post_type'] ?? '' ) ) ) ) );
+		$needle     = isset( $rule['match'] ) ? trim( (string) $rule['match'] ) : '';
+
+		$is_pt_match = false;
+		if ( ! empty( $post_types ) ) {
+			$cur_pt      = function_exists( 'get_post_type' ) ? (string) get_post_type() : '';
+			$is_pt_match = ( function_exists( 'is_singular' ) && is_singular( $post_types ) )
+				|| ( function_exists( 'is_post_type_archive' ) && is_post_type_archive( $post_types ) )
+				|| ( '' !== $cur_pt && in_array( $cur_pt, $post_types, true ) );
+		}
 
 		switch ( $scope ) {
 			case 'everywhere':
-				return true;
+				return empty( $post_types ) ? true : $is_pt_match;
 			case 'front_page':
 				return function_exists( 'is_front_page' ) && is_front_page();
 			case 'posts':
@@ -551,13 +584,33 @@ class Eosite_Atrim_Engine {
 			case 'pages':
 				return function_exists( 'is_page' ) && is_page();
 			case 'non_woo':
-				return ! self::is_woocommerce_context();
+				return ! self::is_woocommerce_context() && ( empty( $post_types ) || $is_pt_match );
 			case 'url_contains':
-				$needle = isset( $rule['match'] ) ? trim( (string) $rule['match'] ) : '';
 				if ( '' === $needle ) {
 					return false;
 				}
-				return false !== stripos( $request_uri, $needle );
+				return false !== stripos( $request_uri, $needle ) && ( empty( $post_types ) || $is_pt_match );
+			case 'post_type':
+				if ( empty( $post_types ) ) {
+					return false;
+				}
+				if ( '' !== $needle && false === stripos( $request_uri, $needle ) ) {
+					return false;
+				}
+				return $is_pt_match;
+			case 'except_post_type':
+				if ( $is_pt_match ) {
+					return false;
+				}
+				if ( '' !== $needle ) {
+					$slugs = array_filter( array_map( 'trim', explode( ',', $needle ) ) );
+					foreach ( $slugs as $slug ) {
+						if ( false !== stripos( $request_uri, $slug ) ) {
+							return false;
+						}
+					}
+				}
+				return ! empty( $post_types ) || '' !== $needle;
 		}
 		return false;
 	}

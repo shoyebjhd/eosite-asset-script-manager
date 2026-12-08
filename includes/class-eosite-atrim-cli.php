@@ -59,4 +59,64 @@ class Eosite_Atrim_Cli {
 		update_option( EOSITE_ATRIM_OPT_CFG, Eosite_Atrim_Engine::sanitize_settings( $merged ), false );
 		WP_CLI::success( sprintf( 'Applied AssetTrim preset: %s', $slug ) );
 	}
+
+	/**
+	 * Export AssetTrim settings and handle rules as a JSON blueprint.
+	 *
+	 * ## EXAMPLES
+	 *     wp eosite-atrim export
+	 */
+	public function export() {
+		$json = wp_json_encode( Eosite_Atrim_Rest::build_blueprint(), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES );
+		WP_CLI::line( (string) $json );
+	}
+
+	/**
+	 * Import an AssetTrim JSON blueprint from a file path or raw JSON string.
+	 *
+	 * ## OPTIONS
+	 * <input>
+	 * : Path to JSON file or inline JSON string.
+	 *
+	 * [--merge-rules]
+	 * : Append imported dequeue rules to existing rules instead of replacing.
+	 *
+	 * ## EXAMPLES
+	 *     wp eosite-atrim import blueprint.json
+	 *     wp eosite-atrim import blueprint.json --merge-rules
+	 *
+	 * @param array<int, string>   $args       Positional CLI arguments.
+	 * @param array<string, mixed> $assoc_args Associative flags.
+	 */
+	public function import( $args, $assoc_args ) {
+		$raw_arg = isset( $args[0] ) ? trim( (string) $args[0] ) : '';
+		if ( '' === $raw_arg ) {
+			WP_CLI::error( 'Provide a JSON file path or raw JSON string.' );
+		}
+
+		$raw_json = $raw_arg;
+		if ( '{' !== substr( $raw_arg, 0, 1 ) ) {
+			if ( ! function_exists( 'WP_Filesystem' ) ) {
+				require_once ABSPATH . 'wp-admin/includes/file.php';
+			}
+			WP_Filesystem();
+			global $wp_filesystem;
+			if ( ! $wp_filesystem || ! $wp_filesystem->exists( $raw_arg ) ) {
+				WP_CLI::error( 'Blueprint file not found: ' . $raw_arg );
+			}
+			$raw_json = (string) $wp_filesystem->get_contents( $raw_arg );
+		}
+
+		$decoded = json_decode( $raw_json, true );
+		if ( ! is_array( $decoded ) ) {
+			WP_CLI::error( 'Invalid JSON blueprint payload.' );
+		}
+
+		$merge = ! empty( $assoc_args['merge-rules'] );
+		$res   = Eosite_Atrim_Rest::apply_blueprint_payload( $decoded, $merge );
+		if ( is_wp_error( $res ) ) {
+			WP_CLI::error( $res->get_error_message() );
+		}
+		WP_CLI::success( (string) $res['message'] );
+	}
 }

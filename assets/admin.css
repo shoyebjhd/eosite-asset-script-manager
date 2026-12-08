@@ -50,7 +50,7 @@
 .eosite-atrim-form label { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; font-weight: 600; }
 .eosite-atrim-form input[type="number"], .eosite-atrim-form input[type="url"], .eosite-atrim-form select, .eosite-atrim-form textarea { border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; font-size: 13px; width: 100%; max-width: 100%; box-sizing: border-box; }
 .eosite-atrim-inline-check { flex-direction: row !important; align-items: center; gap: 8px; }
-.eosite-atrim-rule-builder { display: grid; grid-template-columns: 1.3fr .8fr 1.2fr 1.1fr auto; gap: 8px; margin-bottom: 14px; }
+.eosite-atrim-rule-builder { display: grid; grid-template-columns: 1.2fr .75fr 1.25fr 1fr 1fr auto; gap: 8px; margin-bottom: 10px; }
 .eosite-atrim-rule-builder input, .eosite-atrim-rule-builder select { border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; font-size: 13px; }
 .eosite-atrim-table-wrap { overflow-x: auto; max-width: 100%; }
 .eosite-atrim-table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -64,4 +64,8 @@
 .eosite-atrim-btn-warn { border-color: #fdba74; color: #9a3412; background: #fff7ed; }
 .eosite-atrim-toast { position: fixed; bottom: 24px; right: 24px; background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 99999; }
 .eosite-atrim-toast.is-visible { opacity: 1; }
+.eosite-atrim-pt-matrix { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; padding: 10px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; }
+.eosite-atrim-pt-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.eosite-atrim-pt-pill.is-selected { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+.eosite-atrim-code-pre { margin: 0; padding: 16px; background: #0b1120; color: #a5b4fc; border-radius: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; overflow: auto; max-height: 360px; white-space: pre-wrap; }
 @media (max-width: 782px) { .eosite-atrim-two-col, .eosite-atrim-kpi-grid, .eosite-atrim-checklist, .eosite-atrim-rule-builder { grid-template-columns: 1fr; } .eosite-atrim-studio { margin-right: 10px; } .eosite-atrim-hero { padding: 18px; } }

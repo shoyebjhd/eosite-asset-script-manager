@@ -100,6 +100,9 @@ class Eosite_Atrim_Admin {
 		$critical  = Eosite_Atrim_Engine::get_critical_handles();
 		$last_scan = is_array( $summary['last_scan'] ) ? $summary['last_scan'] : null;
 		$scan_url  = add_query_arg( 'eosite_atrim_scan', '1', home_url( '/' ) );
+		$pt_objs   = function_exists( 'get_post_types' ) ? get_post_types( array( 'public' => true ), 'objects' ) : array();
+		unset( $pt_objs['attachment'] );
+		$blueprint_json = wp_json_encode( Eosite_Atrim_Rest::build_blueprint(), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES );
 
 		$bloat_items = array(
 			'disable_emojis'         => array( __( 'Disable WP Emojis', 'eosite-assettrim-scripts' ), __( 'Removes wp-emoji-release.min.js and inline emoji styles.', 'eosite-assettrim-scripts' ) ),
@@ -193,6 +196,7 @@ class Eosite_Atrim_Admin {
 				<button type="button" class="eosite-atrim-tab" data-tab="rules" role="tab" aria-selected="false"><?php esc_html_e( 'Script & Style Manager', 'eosite-assettrim-scripts' ); ?></button>
 				<button type="button" class="eosite-atrim-tab" data-tab="delay" role="tab" aria-selected="false"><?php esc_html_e( 'JS Delay & LCP Hints', 'eosite-assettrim-scripts' ); ?></button>
 				<button type="button" class="eosite-atrim-tab" data-tab="waterfall" role="tab" aria-selected="false"><?php esc_html_e( 'Live Waterfall Scan', 'eosite-assettrim-scripts' ); ?></button>
+				<button type="button" class="eosite-atrim-tab" data-tab="blueprint" role="tab" aria-selected="false"><?php esc_html_e( 'Blueprint Export / Import', 'eosite-assettrim-scripts' ); ?></button>
 			</div>
 
 			<section class="eosite-atrim-tab-pane is-active" data-pane="bloat">
@@ -286,9 +290,23 @@ class Eosite_Atrim_Admin {
 							<option value="pages"><?php esc_html_e( 'Static Pages Only', 'eosite-assettrim-scripts' ); ?></option>
 							<option value="non_woo"><?php esc_html_e( 'Outside WooCommerce Pages', 'eosite-assettrim-scripts' ); ?></option>
 							<option value="url_contains"><?php esc_html_e( 'URL Contains Substring', 'eosite-assettrim-scripts' ); ?></option>
+							<option value="post_type"><?php esc_html_e( 'Only on Post Type(s)', 'eosite-assettrim-scripts' ); ?></option>
+							<option value="except_post_type"><?php esc_html_e( 'Everywhere Except Post Type(s) / Slug', 'eosite-assettrim-scripts' ); ?></option>
 						</select>
-						<input type="text" id="eosite-atrim-rule-match" placeholder="<?php esc_attr_e( 'URL match (optional)', 'eosite-assettrim-scripts' ); ?>">
+						<input type="text" id="eosite-atrim-rule-post-type" placeholder="<?php esc_attr_e( 'Post types (e.g. product,page)', 'eosite-assettrim-scripts' ); ?>">
+						<input type="text" id="eosite-atrim-rule-match" placeholder="<?php esc_attr_e( 'URL/slug match (optional)', 'eosite-assettrim-scripts' ); ?>">
 						<button type="button" class="eosite-atrim-btn eosite-atrim-btn-primary" id="eosite-atrim-add-rule"><?php esc_html_e( 'Add Rule', 'eosite-assettrim-scripts' ); ?></button>
+					</div>
+
+					<div class="eosite-atrim-pt-matrix">
+						<span class="eosite-atrim-muted"><?php esc_html_e( 'Quick Post-Type Matrix (click to toggle in Post Type field):', 'eosite-assettrim-scripts' ); ?></span>
+						<div class="eosite-atrim-pt-pills">
+							<?php foreach ( $pt_objs as $pt_slug => $pt_obj ) : ?>
+								<button type="button" class="eosite-atrim-btn-sm eosite-atrim-pt-pill" data-pt="<?php echo esc_attr( $pt_slug ); ?>">
+									<?php echo esc_html( $pt_obj->labels->singular_name . ' (' . $pt_slug . ')' ); ?>
+								</button>
+							<?php endforeach; ?>
+						</div>
 					</div>
 
 					<div class="eosite-atrim-table-wrap">
@@ -297,7 +315,7 @@ class Eosite_Atrim_Admin {
 								<tr>
 									<th><?php esc_html_e( 'Handle', 'eosite-assettrim-scripts' ); ?></th>
 									<th><?php esc_html_e( 'Type', 'eosite-assettrim-scripts' ); ?></th>
-									<th><?php esc_html_e( 'Scope', 'eosite-assettrim-scripts' ); ?></th>
+									<th><?php esc_html_e( 'Scope & Post Types', 'eosite-assettrim-scripts' ); ?></th>
 									<th><?php esc_html_e( 'Status', 'eosite-assettrim-scripts' ); ?></th>
 									<th><?php esc_html_e( 'Actions', 'eosite-assettrim-scripts' ); ?></th>
 								</tr>
@@ -414,6 +432,43 @@ class Eosite_Atrim_Admin {
 							</table>
 						</div>
 					<?php endif; ?>
+				</div>
+			</section>
+
+			<section class="eosite-atrim-tab-pane" data-pane="blueprint">
+				<div class="eosite-atrim-two-col">
+					<div class="eosite-atrim-panel">
+						<div class="eosite-atrim-panel-head">
+							<h2><?php esc_html_e( 'Export Settings & Handle Rules Blueprint', 'eosite-assettrim-scripts' ); ?></h2>
+							<div class="eosite-atrim-row-actions">
+								<button type="button" class="eosite-atrim-btn-sm" id="eosite-atrim-export-btn"><?php esc_html_e( 'Download .json', 'eosite-assettrim-scripts' ); ?></button>
+								<button type="button" class="eosite-atrim-btn-sm" id="eosite-atrim-copy-blueprint-btn"><?php esc_html_e( 'Copy JSON', 'eosite-assettrim-scripts' ); ?></button>
+							</div>
+						</div>
+						<pre class="eosite-atrim-code-pre" id="eosite-atrim-blueprint-pre"><?php echo esc_html( (string) $blueprint_json ); ?></pre>
+					</div>
+					<div class="eosite-atrim-panel">
+						<div class="eosite-atrim-panel-head">
+							<h2><?php esc_html_e( 'Import Blueprint JSON', 'eosite-assettrim-scripts' ); ?></h2>
+						</div>
+						<div class="eosite-atrim-form">
+							<label>
+								<span><?php esc_html_e( 'Upload .json Blueprint File (Optional)', 'eosite-assettrim-scripts' ); ?></span>
+								<input type="file" id="eosite-atrim-import-file" accept=".json,application/json">
+							</label>
+							<label class="eosite-atrim-inline-check">
+								<input type="checkbox" id="eosite-atrim-import-merge" value="1">
+								<span><?php esc_html_e( 'Merge imported handle rules with existing rules (instead of replacing)', 'eosite-assettrim-scripts' ); ?></span>
+							</label>
+							<label>
+								<span><?php esc_html_e( 'Blueprint JSON Payload', 'eosite-assettrim-scripts' ); ?></span>
+								<textarea rows="10" id="eosite-atrim-import-text" placeholder="{&quot;plugin&quot;:&quot;eosite-assettrim-scripts&quot;,&quot;settings&quot;:{...}}"></textarea>
+							</label>
+							<div>
+								<button type="button" class="eosite-atrim-btn eosite-atrim-btn-primary" id="eosite-atrim-import-btn"><?php esc_html_e( 'Import Blueprint', 'eosite-assettrim-scripts' ); ?></button>
+							</div>
+						</div>
+					</div>
 				</div>
 			</section>
 

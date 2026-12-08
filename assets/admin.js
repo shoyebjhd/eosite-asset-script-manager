@@ -79,7 +79,14 @@
 			tdType.appendChild(pType);
 
 			var tdScope = document.createElement('td');
-			tdScope.textContent = rule.scope + (rule.match ? ' (' + rule.match + ')' : '');
+			var scopeText = rule.scope;
+			if (rule.post_type) {
+				scopeText += ' [' + rule.post_type + ']';
+			}
+			if (rule.match) {
+				scopeText += ' (' + rule.match + ')';
+			}
+			tdScope.textContent = scopeText;
 
 			var tdStatus = document.createElement('td');
 			var pStat = document.createElement('span');
@@ -214,7 +221,7 @@
 		});
 	}
 
-	function pushRule(handle, type, scope, match) {
+	function pushRule(handle, type, scope, postType, match) {
 		var clean = String(handle || '').trim().toLowerCase().replace(/[^a-z0-9_\-]/g, '');
 		if (!clean) {
 			showToast(cfg.i18n.needHandle);
@@ -229,6 +236,7 @@
 			handle: clean,
 			type: type === 'style' ? 'style' : 'script',
 			scope: scope || 'everywhere',
+			post_type: String(postType || '').trim(),
 			match: match || '',
 			enabled: true
 		});
@@ -236,26 +244,52 @@
 		showToast(cfg.i18n.addedRule);
 	}
 
+	var ptInput = document.getElementById('eosite-atrim-rule-post-type');
+	document.querySelectorAll('.eosite-atrim-pt-pill').forEach(function (pill) {
+		pill.addEventListener('click', function () {
+			if (!ptInput) {
+				return;
+			}
+			var slug = pill.getAttribute('data-pt') || '';
+			var list = ptInput.value.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+			var idx = list.indexOf(slug);
+			if (idx === -1) {
+				list.push(slug);
+			} else {
+				list.splice(idx, 1);
+			}
+			ptInput.value = list.join(',');
+			pill.classList.toggle('is-selected', idx === -1);
+		});
+	});
+
 	var addRuleBtn = document.getElementById('eosite-atrim-add-rule');
 	if (addRuleBtn) {
 		addRuleBtn.addEventListener('click', function () {
 			var h = document.getElementById('eosite-atrim-rule-handle');
 			var t = document.getElementById('eosite-atrim-rule-type');
 			var s = document.getElementById('eosite-atrim-rule-scope');
+			var p = document.getElementById('eosite-atrim-rule-post-type');
 			var m = document.getElementById('eosite-atrim-rule-match');
-			pushRule(h ? h.value : '', t ? t.value : 'script', s ? s.value : 'everywhere', m ? m.value : '');
+			pushRule(h ? h.value : '', t ? t.value : 'script', s ? s.value : 'everywhere', p ? p.value : '', m ? m.value : '');
 			if (h) {
 				h.value = '';
+			}
+			if (p) {
+				p.value = '';
 			}
 			if (m) {
 				m.value = '';
 			}
+			document.querySelectorAll('.eosite-atrim-pt-pill').forEach(function (pl) {
+				pl.classList.remove('is-selected');
+			});
 		});
 	}
 
 	document.querySelectorAll('.eosite-atrim-quick-dequeue').forEach(function (btn) {
 		btn.addEventListener('click', function () {
-			pushRule(btn.getAttribute('data-handle'), btn.getAttribute('data-type'), 'everywhere', '');
+			pushRule(btn.getAttribute('data-handle'), btn.getAttribute('data-type'), 'everywhere', '', '');
 		});
 	});
 
@@ -284,6 +318,86 @@
 			showToast(cfg.i18n.addedDelay);
 		});
 	});
+
+	var exportBtn = document.getElementById('eosite-atrim-export-btn');
+	if (exportBtn) {
+		exportBtn.addEventListener('click', function () {
+			exportBtn.disabled = true;
+			window.fetch(cfg.restUrl + 'export', {
+				method: 'GET',
+				headers: { 'X-WP-Nonce': cfg.nonce }
+			}).then(function (r) {
+				return r.json();
+			}).then(function (data) {
+				var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+				var url = URL.createObjectURL(blob);
+				var a = document.createElement('a');
+				a.href = url;
+				a.download = 'eosite-assettrim-blueprint.json';
+				document.body.appendChild(a);
+				a.click();
+				document.body.removeChild(a);
+				URL.revokeObjectURL(url);
+				showToast('Blueprint exported.');
+			}).catch(function () {
+				showToast(cfg.i18n.error);
+			}).finally(function () {
+				exportBtn.disabled = false;
+			});
+		});
+	}
+
+	var copyBpBtn = document.getElementById('eosite-atrim-copy-blueprint-btn');
+	var bpPre = document.getElementById('eosite-atrim-blueprint-pre');
+	if (copyBpBtn && bpPre) {
+		copyBpBtn.addEventListener('click', function () {
+			if (!navigator.clipboard) {
+				return;
+			}
+			navigator.clipboard.writeText(bpPre.textContent || '').then(function () {
+				showToast('Blueprint JSON copied.');
+			});
+		});
+	}
+
+	var importFile = document.getElementById('eosite-atrim-import-file');
+	var importText = document.getElementById('eosite-atrim-import-text');
+	var importMerge = document.getElementById('eosite-atrim-import-merge');
+	var importBtn = document.getElementById('eosite-atrim-import-btn');
+	if (importFile && importText) {
+		importFile.addEventListener('change', function () {
+			var file = importFile.files && importFile.files[0];
+			if (!file) {
+				return;
+			}
+			var reader = new FileReader();
+			reader.onload = function (ev) {
+				importText.value = String((ev && ev.target && ev.target.result) || '');
+			};
+			reader.readAsText(file);
+		});
+	}
+	if (importBtn && importText) {
+		importBtn.addEventListener('click', function () {
+			var raw = importText.value.trim();
+			if (!raw) {
+				showToast('Paste or select a blueprint JSON file first.');
+				return;
+			}
+			importBtn.disabled = true;
+			api('import', {
+				blueprint: raw,
+				merge_rules: !!(importMerge && importMerge.checked)
+			}).then(function (res) {
+				showToast(res.message || 'Imported.');
+				window.setTimeout(function () { window.location.reload(); }, 600);
+			}).catch(function () {
+				showToast(cfg.i18n.error);
+			}).finally(function () {
+				importBtn.disabled = false;
+			});
+		});
+	}
 
 	renderRules();
 })();
