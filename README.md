@@ -1,5 +1,6 @@
 # EOSITE AssetTrim – Script Manager & Bloat Cleaner
 
+[![Plugin CI](https://github.com/shoyebjhd/eosite-asset-script-manager/actions/workflows/ci.yml/badge.svg)](https://github.com/shoyebjhd/eosite-asset-script-manager/actions/workflows/ci.yml)
 ![WordPress 6.2–7.1](https://img.shields.io/badge/WordPress-6.2%E2%80%937.1-21759b?style=flat-square)
 ![PHP 7.4–8.3](https://img.shields.io/badge/PHP-7.4%E2%80%938.3-777bb4?style=flat-square)
 ![License GPLv2+](https://img.shields.io/badge/License-GPLv2%2B-10b981?style=flat-square)
@@ -15,9 +16,9 @@ Visual frontend JS/CSS dequeue manager with post-type rules, JSON blueprint expo
 
 ## Highlights in v2.6.0
 
-- New in v2.6.0: **Per-Post-Type Dequeue Matrix**, **Settings & Handle Rules JSON Blueprint Export/Import**, and WP-CLI `export` / `import`
-- Conditional frontend JS/CSS handle dequeue manager with Critical Handle dependency guardrails (`jquery`, `wc-checkout`, `elementor-frontend`)
-- 3 starter presets, interaction-driven JS delay loader, LCP preloads, Heartbeat throttling, and Admin Bar live asset waterfall scanner
+- Per-Post-Type Dequeue Matrix, Settings & Handle Rules JSON Blueprint Export/Import, and WP-CLI `export` / `import`
+- Critical Handle dependency guardrails, 3 starter presets, interaction-driven JS delay loader, LCP preloads, and waterfall scanner
+- GitHub Actions PHP 7.4–8.3 CI + CORS-safe WordPress Playground (`git:directory`) live demo blueprint
 - WordPress 7.1 + PHP 8.3 verified: 0 PCP errors, 0 warnings
 
 ## Quick Installation
